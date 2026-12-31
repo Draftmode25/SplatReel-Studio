@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Updated the public contact email for legal, privacy and security enquiries.
+
 ## 1.1.0
 
 - Installable web application with the dotted SplatReel icon and a cached editor interface.
