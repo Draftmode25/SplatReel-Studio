@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Moved the public contact for legal, privacy and security enquiries to the SplatReel domain.
+
 ## 1.1.1
 
 - Updated the public contact email for legal, privacy and security enquiries.

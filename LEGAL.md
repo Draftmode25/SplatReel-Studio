@@ -6,7 +6,7 @@
 
 Joshua Trapani, Staldenweg 3, 6313 Menzingen, Switzerland
 
-[joshua.trapani@gmx.ch](mailto:joshua.trapani@gmx.ch) · [Source repository](https://github.com/Draftmode25/SplatReel-Studio)
+[info@splatreel.com](mailto:info@splatreel.com) · [Source repository](https://github.com/Draftmode25/SplatReel-Studio)
 
 ## Development disclosure and use at your own risk
 

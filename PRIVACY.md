@@ -4,7 +4,7 @@ Effective 31 December 2026 · [SplatReel Studio](https://splatreel.com/) · [Leg
 
 ## Who is responsible
 
-Joshua Trapani, Staldenweg 3, 6313 Menzingen, Switzerland, operates SplatReel Studio and is the controller for the processing described here. Contact [joshua.trapani@gmx.ch](mailto:joshua.trapani@gmx.ch) for questions or requests.
+Joshua Trapani, Staldenweg 3, 6313 Menzingen, Switzerland, operates SplatReel Studio and is the controller for the processing described here. Contact [info@splatreel.com](mailto:info@splatreel.com) for questions or requests.
 
 ## Your files
 
