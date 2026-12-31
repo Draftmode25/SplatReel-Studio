@@ -21,6 +21,8 @@
           choice.expires > Date.now() &&
           window.parent.location.origin === location.origin
         ) {
+          // Report only the public landing page, even if the tag infers its own frame URL.
+          history.replaceState(null, '', '/')
           const id = 'G-YYFX4SEMMY'
           window.dataLayer = []
           function gtag() {
@@ -31,6 +33,13 @@
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied',
+          })
+          gtag('set', {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            cookie_expires: 15552000,
+            cookie_update: false,
+            page_referrer: '',
           })
           gtag('js', new Date())
           gtag('config', id, {
