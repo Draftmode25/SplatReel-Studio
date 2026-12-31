@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" class="__THEME__">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create animated point cloud reveals, camera flythroughs and MP4 videos from Gaussian PLY and COLMAP datasets in your browser."
+    />
+    <title>SplatReel Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,__ICON__" />
+    <style>
+      __CSS__
+    </style>
+  </head>
+  <body>
+    <section id="welcome" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+      <div class="start">
+        <div class="brand"><span class="brandmark"></span>SplatReel Studio</div>
+        <div id="dropZone">
+          <svg class="folderArt" viewBox="0 0 190 118" aria-hidden="true">
+            <defs>
+              <linearGradient id="flap" x2="0" y2="1">
+                <stop stop-color="currentColor" stop-opacity=".52" />
+                <stop offset="1" stop-color="currentColor" stop-opacity=".08" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M44 93V40Q44 34 50 34H77L89 45H140Q146 45 146 52V94Z"
+              fill="currentColor"
+              fill-opacity=".13"
+              stroke="currentColor"
+              stroke-opacity=".72"
+            />
+            <g id="dust" fill="currentColor"></g>
+            <path
+              d="M44 95L54 66Q55 61 61 61H153Q160 61 157 68L147 98Q146 103 140 103H50Q42 103 44 95Z"
+              fill="#161719"
+            />
+            <path
+              d="M44 95L54 66Q55 61 61 61H153Q160 61 157 68L147 98Q146 103 140 103H50Q42 103 44 95Z"
+              fill="url(#flap)"
+              stroke="currentColor"
+            />
+          </svg>
+          <h1 id="introTitle">Drop your dataset folder here</h1>
+          <p id="introHint">Include a Gaussian PLY. Camera data and a background are optional.</p>
+          <button id="browse" class="primary"><i data-lucide="folder-open"></i>Choose folder</button>
+          <div id="introWork" hidden><b></b><progress max="1"></progress></div>
+        </div>
+        <div class="alternatives">
+          <button id="example" class="plain"><i data-lucide="play"></i>Try sample scene</button
+          ><span></span
+          ><button class="plain" id="resume"><i data-lucide="folder-open"></i>Open project</button>
+        </div>
+      </div>
+      <div class="privacy"><i data-lucide="shield-check"></i>Files stay on this device</div>
+    </section>
+    <header inert>
+      <div class="brand"><span class="brandmark"></span>SplatReel Studio</div>
+      <div class="crumb">
+        <i data-lucide="chevron-right"></i
+        ><input
+          id="name"
+          aria-label="Project name"
+          value="Lucerne Fountain"
+          data-tip="Rename this project"
+        /><span id="demoTag">Sample</span>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon" aria-label="Appearance" data-tip="Appearance" id="appearance">
+        <i data-lucide="settings-2"></i>
+      </button>
+      <button class="plain" id="load" data-tip="Load animation settings from a saved project JSON">
+        <i data-lucide="folder-open"></i>Open project
+      </button>
+      <button id="save" data-tip="Save animation settings and keyframes as JSON">
+        <i data-lucide="save"></i>Save
+      </button>
+      <button class="primary" id="export" data-tip="Render a video locally in this browser">
+        <i data-lucide="arrow-up-right"></i> Export video
+      </button>
+    </header>
+    <main inert>
+      <aside id="left">
+        <div class="section">
+          <h2><i data-lucide="layers-3"></i> Scene</h2>
+          <button
+            id="open"
+            data-tip="Select a scan folder containing PLY files and optional COLMAP data"
+          >
+            <i data-lucide="folder-plus"></i>Open dataset
+          </button>
+          <input id="files" hidden type="file" webkitdirectory multiple />
+          <div id="stats"></div>
+          <div id="assets"></div>
+        </div>
+        <div class="section" id="style">
+          <h2><i data-lucide="layout-template"></i>Video style</h2>
+          <div id="presets"></div>
+        </div>
+        <div class="section minor">
+          <button class="plain" id="audioBtn" data-tip="Add a local audio track to your MP4">
+            <i data-lucide="music-2"></i><span>Add soundtrack</span></button
+          ><input type="file" id="audioFile" accept="audio/*" hidden /><button
+            id="removeAudio"
+            class="icon"
+            hidden
+            data-tip="Remove soundtrack"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="spacer"></div>
+        <footer><i data-lucide="shield-check"></i> Files stay on this device</footer>
+      </aside>
+      <section id="stage">
+        <div class="bar">
+          <span class="status"><b></b><span id="status">Preview</span></span>
+          <div class="spacer"></div>
+          <select
+            id="ratio"
+            data-tip="Choose the framing of the preview and export"
+            aria-label="Aspect ratio"
+          >
+            <option>9:16</option>
+            <option>16:9</option>
+            <option>1:1</option>
+            <option>4:5</option>
+          </select>
+          <button id="expand" class="icon" data-tip="Toggle a larger preview">
+            <i data-lucide="maximize-2"></i>
+          </button>
+        </div>
+        <div id="viewport">
+          <canvas id="screen" width="432" height="768" aria-label="Animation preview"></canvas>
+          <div id="loading" hidden><b>Preparing scene</b><progress max="1"></progress></div>
+        </div>
+        <div class="stageFoot">
+          <span><i data-lucide="mouse-pointer-2"></i> Drag to orbit</span><span>Shift + drag to pan</span
+          ><span>Scroll to zoom</span>
+        </div>
+      </section>
+      <aside id="right">
+        <div class="inspect">
+          <h2><i data-lucide="sliders-horizontal"></i>Inspector</h2>
+          <button id="reset" class="icon" data-tip="Restore automatic camera and effect settings">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <nav id="tabs">
+          <button class="active">Look</button><button>Camera</button><button>Timing</button>
+        </nav>
+        <div id="lookPanel"></div>
+        <div id="motion" hidden></div>
+        <div id="timing" hidden></div>
+      </aside>
+    </main>
+    <section id="transport" inert>
+      <div class="controls">
+        <div class="row">
+          <button class="icon" id="first" data-tip="Return to start (Home)">
+            <i data-lucide="skip-back"></i>
+          </button>
+          <button class="icon" id="play" data-tip="Play or pause (Space)">
+            <i data-lucide="play"></i>
+          </button>
+          <button class="icon" id="lastFrame" data-tip="Go to last frame (End)">
+            <i data-lucide="skip-forward"></i>
+          </button>
+          <div id="clock"></div>
+        </div>
+        <div class="spacer"></div>
+        <button
+          class="plain"
+          id="key"
+          data-tip="Add a camera adjustment at the playhead. Drag the preview to edit."
+        >
+          <i data-lucide="diamond-plus"></i>Add keyframe</button
+        ><button class="icon" id="trash" data-tip="Delete camera adjustment at this time">
+          <i data-lucide="trash-2"></i></button
+        ><span class="divider"></span>
+        <button class="icon active" id="loop" data-tip="Repeat playback">
+          <i data-lucide="repeat-2"></i></button
+        ><select id="rate" data-tip="Preview playback speed" aria-label="Preview speed">
+          <option value=".25">0.25×</option>
+          <option value=".5">0.5×</option>
+          <option selected value="1">1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+      <div id="timeline">
+        <div id="ruler"></div>
+        <div id="track">
+          <div>Scan</div>
+          <div>Transition</div>
+          <div>Reveal</div>
+          <div>Loop</div>
+        </div>
+        <div id="keys"></div>
+        <div id="head"></div>
+      </div>
+    </section>
+    <div id="tip" role="tooltip"></div>
+    <div id="toast" role="status"></div>
+    <input id="projectFile" type="file" hidden accept=".json" /><input
+      id="external"
+      type="file"
+      hidden
+      accept="image/*"
+    />
+    <dialog id="modal"><div id="modalContent"></div></dialog>
+    <script>
+      __JS__
+    </script>
+  </body>
+</html>

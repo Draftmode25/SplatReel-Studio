@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+artifacts/
+*.log
+.DS_Store
+Thumbs.db
+.env*
+*.splatcut.json
+*.splatreel.json
+*.mp4
+*.ply

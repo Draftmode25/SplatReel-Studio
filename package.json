@@ -1,0 +1,30 @@
+{
+  "name": "splatreel-studio",
+  "version": "1.0.0",
+  "description": "Offline Gaussian splat animation editor",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "start": "node scripts/serve.cjs",
+    "test": "node tests/smoke.cjs",
+    "screenshots": "node tests/screenshots.cjs",
+    "format": "prettier --write src scripts tests"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "lucide": "^1.97.0",
+    "mp4-muxer": "^5.2.2"
+  },
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "3.6.2"
+  }
+}
