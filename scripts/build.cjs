@@ -20,7 +20,6 @@ const icon =
   '</g></svg>'
 const html = read('src/ui.html')
   .replace('__CSS__', () => css)
-  .replace('__ICON__', Buffer.from(icon).toString('base64'))
   .replace('__THEME__', 'studio')
   .replace('__LEGAL__', () => site.legal)
   .replace('__PRIVACY__', () => site.privacy)
@@ -46,6 +45,10 @@ for (const offline of [false, true]) {
   if (offline)
     js = js.replaceAll('__DEMO__', () => JSON.stringify(files.map((file) => b64('sample/' + file))))
   const page = html
+    .replace(
+      '__ICON__',
+      offline ? 'data:image/svg+xml;base64,' + Buffer.from(icon).toString('base64') : './favicon.svg'
+    )
     .replace('__WEB_HEAD__', offline ? '' : site.head)
     .replace('__JS__', () => js.replace(/<\/script/gi, '<\\/script'))
     .replace('</body>', () => '<!--\n' + licenses.replaceAll('--', '- -') + '\n--></body>')

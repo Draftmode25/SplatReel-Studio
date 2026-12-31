@@ -7,13 +7,36 @@ const out = (file, data) => fs.writeFileSync('dist/' + file, data)
 const legal = marked.parse(read('LEGAL.md'))
 const privacy = marked.parse(read('PRIVACY.md'))
 const head = `<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/x-icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 96x96 128x128 256x256">
+<link rel="icon" type="image/png" href="./favicon.png" sizes="96x96">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="canonical" href="https://splatreel.com/">`
+// Windows ICO directory followed by one PNG payload for each shortcut size.
+function windowsIcon(images) {
+  const table = Buffer.alloc(6 + images.length * 16)
+  table.writeUInt16LE(1, 2)
+  table.writeUInt16LE(images.length, 4)
+  let offset = table.length
+  images.forEach(([size, png], i) => {
+    const entry = 6 + i * 16
+    table[entry] = table[entry + 1] = size === 256 ? 0 : size
+    table.writeUInt16LE(1, entry + 4)
+    table.writeUInt16LE(32, entry + 6)
+    table.writeUInt32LE(png.length, entry + 8)
+    table.writeUInt32LE(offset, entry + 12)
+    offset += png.length
+  })
+  return Buffer.concat([table, ...images.map(([, png]) => png)])
+}
 function publish(icon) {
+  const windows = []
   const icons = []
   for (const [file, n, mask] of [
-    ['charcoal-192.png', 192, false],
-    ['charcoal-512.png', 512, false],
+    ...[16, 32, 48, 64, 96, 128, 192, 256, 512].map((n) => [
+      n === 96 ? 'favicon.png' : 'charcoal-' + n + '.png',
+      n,
+      false,
+    ]),
     ['charcoal-maskable-512.png', 512, true],
     ['charcoal-maskable-1024.png', 1024, true],
     ['apple-touch-icon.png', 180, true],
@@ -26,7 +49,10 @@ function publish(icon) {
     const svg = icon
       .replace('viewBox="0 0 32 32"', 'width="' + n + '" height="' + n + '" viewBox="' + box + '"')
       .replace('<g ', tile + '<g ')
-    out(file, new Resvg(svg).render().asPng())
+    const png = new Resvg(svg).render().asPng()
+    if (!mask && n <= 256 && n !== 192) windows.push([n, png])
+    if (n < 48) continue
+    out(file, png)
     if (n !== 180)
       icons.push({
         src: './' + file,
@@ -35,6 +61,7 @@ function publish(icon) {
         purpose: mask ? 'maskable' : 'any',
       })
   }
+  out('favicon.ico', windowsIcon(windows))
   out(
     'manifest.webmanifest',
     JSON.stringify(
