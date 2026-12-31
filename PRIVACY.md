@@ -16,7 +16,7 @@ The standalone HTML edition includes its demo and does not load analytics. The w
 
 GitHub Pages hosts the website. Requests disclose technical information such as your IP address, request path, browser information and time to GitHub and its delivery providers. [GitHub Pages logs IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Cloudflare provides authoritative DNS for the domain and receives DNS lookups, generally from your DNS resolver. We use DNS-only routing. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
-Site delivery, reliability and preventing abuse are legitimate interests. Where the GDPR applies, the basis for this processing is Article 6(1)(f). These requests are necessary to serve the website. We do not maintain a separate copy of hosting logs. Providers manage their own operational records under their retention policies.
+The providers include GitHub, Inc. and Cloudflare, Inc. in the United States. Site delivery, reliability and preventing abuse are legitimate interests. Where the GDPR applies, the basis for this processing is Article 6(1)(f). These requests are necessary to serve the website. We do not maintain a separate copy of hosting logs. Providers manage their own operational records under their retention policies.
 
 ## Browser storage
 
@@ -32,9 +32,9 @@ You can remove these settings and cached resources by clearing site data. The ap
 
 With your consent the website uses Google Analytics 4 to count visits and understand device categories, approximate geographical areas and engagement. The tag runs in a separate statistics frame. It reports the fixed homepage address and title. We suppress referral information and disable enhanced measurement, advertising storage, advertising user data, personalization and Google signals in the tag. We do not sell visitor data or use it to make automated decisions about you.
 
-Google receives network and device information including the IP address used for communication, browser, language, screen information, timestamps, cookie identifiers and session events. Google processes the IP address to derive approximate location. The first-party cookies `_ga` and `_ga_*` distinguish visitors and sessions. They are configured to last up to 180 days without renewal on each visit. Analytics is optional and based on consent, including GDPR Article 6(1)(a) where applicable.
+Google receives network and device information including the IP address used for communication, browser, language, screen information, timestamps, cookie identifiers and session events. The Analytics service is provided by Google, including Google Ireland Limited and Google LLC in the US. Google processes the IP address to derive approximate location. The first-party cookies `_ga` and `_ga_*` distinguish visitors and sessions. They are configured to last up to 180 days without renewal on each visit. Analytics is optional and based on consent, including GDPR Article 6(1)(a) where applicable.
 
-User-level and event-level data in the property are subject to Google's retention controls. Standard aggregated reports may remain available longer. See [Google Analytics retention](https://support.google.com/analytics/answer/7667196) and [Google's partner-site privacy information](https://policies.google.com/technologies/partner-sites).
+The property is set to retain user-level and event-level data for **two months**. Return visits do not restart the user retention period. Detailed city-level and device collection is disabled. Standard aggregated reports may remain available longer. See [Google Analytics retention](https://support.google.com/analytics/answer/7667196) and [Google's partner-site privacy information](https://policies.google.com/technologies/partner-sites).
 
 ## Search, email and GitHub
 

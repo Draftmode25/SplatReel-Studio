@@ -6,7 +6,15 @@ The public editor runs at [splatreel.com](https://splatreel.com/). It uses relat
 
 Push to `main` after testing. [The Pages workflow](../.github/workflows/pages.yml) installs the locked dependencies, builds both editions and publishes only `dist/`. Follow progress in [Actions](https://github.com/Draftmode25/SplatReel-Studio/actions). In [repository Pages settings](https://github.com/Draftmode25/SplatReel-Studio/settings/pages), the source should be **GitHub Actions**. You can rerun the workflow from Actions without changing files.
 
-For a versioned offline release, run `npm ci`, `npm run build` and `npm test`. Package `release/SplatReel Studio.html` with the license, third-party notices and sample notice. Create a GitHub release from the tested commit and attach the ZIP. Open the extracted HTML with networking disabled to verify the bundled sample.
+For a versioned offline release, run `npm ci`, `npm run build`, `npm test` and `npm run test:site`. Package `release/SplatReel Studio.html` with the license, third-party notices, sample notice, LEGAL.md and PRIVACY.md. Create a GitHub release from the tested commit and attach the ZIP. Open the extracted HTML with networking disabled to verify the bundled sample.
+
+## Privacy and monitoring
+
+The public contact, privacy notice and development disclosure live in [LEGAL.md](../LEGAL.md), [PRIVACY.md](../PRIVACY.md) and the [README](../README.md). Update both copies of the disclosure if it changes. The build renders the notices in the editor, standalone file and public HTML pages. The sitemap includes the homepage and both notices.
+
+Only the official HTTPS origin can load the optional measurement frame. Keep the default off, clear cookies on withdrawal and leave enhanced measurement and ad features off. If a purpose or recipient changes, update the notice and consent prompt and change the consent key in both places to request fresh consent. Keep analytics off in forks and test deployments. Never commit account credentials or private verification materials.
+
+Before a change to hosting or measurement, review processing agreements, actual processing locations, transfer safeguards, the applicable legal basis and any requirement for a local representative. Use the [Swiss FDPIC transparency guidance](https://www.edoeb.admin.ch/en/duty-to-provide-information), [cross-border transfer guidance](https://www.edoeb.admin.ch/en/cross-border-transfer-of-personal-data), [EU cookie guidance](https://europa.eu/youreurope/business/growing/digitalising/online-privacy/index_en.htm) and [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) as starting points. Verify the operator details and scope with qualified local counsel.
 
 ## Connect splatreel.com
 
