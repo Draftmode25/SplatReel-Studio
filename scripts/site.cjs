@@ -12,15 +12,20 @@ const head = `<link rel="manifest" href="./manifest.webmanifest">
 function publish(icon) {
   const icons = []
   for (const [file, n, mask] of [
-    ['icon-192.png', 192, false],
-    ['icon-512.png', 512, false],
-    ['maskable-512.png', 512, true],
+    ['charcoal-192.png', 192, false],
+    ['charcoal-512.png', 512, false],
+    ['charcoal-maskable-512.png', 512, true],
+    ['charcoal-maskable-1024.png', 1024, true],
     ['apple-touch-icon.png', 180, true],
   ]) {
-    const box = mask ? '-8 -8 48 48' : '-4 -4 40 40'
+    // System masks need opaque edges. Desktop shortcuts keep their own transparent corners.
+    const size = mask && n !== 180 ? 44 : 40
+    const edge = 16 - size / 2
+    const box = [edge, edge, size, size].join(' ')
+    const tile = `<rect x="${edge}" y="${edge}" width="${size}" height="${size}" rx="${mask ? 0 : 9}" fill="#38393d"/>`
     const svg = icon
       .replace('viewBox="0 0 32 32"', 'width="' + n + '" height="' + n + '" viewBox="' + box + '"')
-      .replace('<g ', '<rect x="-8" y="-8" width="48" height="48" fill="#151515"/><g ')
+      .replace('<g ', tile + '<g ')
     out(file, new Resvg(svg).render().asPng())
     if (n !== 180)
       icons.push({
