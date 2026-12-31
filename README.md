@@ -31,7 +31,17 @@ The marker and the inset are independent. For example, pair a single frustum wit
 
 The renderer needs WebGL 2. MP4 export uses WebCodecs with H.264, plus AAC for an optional soundtrack. Export options depend on browser and GPU support. A 30 million splat limit is available on capable hardware. Start with a smaller working set on a laptop.
 
-There is no upload service, sign-in or analytics in the app. The hosted edition fetches the editor and, on request, the sample. The offline edition is one self-contained HTML file. Saved JSON can contain relative filenames and your project title. Review it before sharing.
+Your datasets, soundtrack and exports stay on your device. The hosted site offers optional Google Analytics after opt-in. **Decline** leaves every editor feature available. You can withdraw via **Cookie settings** at any time. GitHub Pages processes technical requests to deliver the site. The downloadable HTML has no analytics. Saved JSON may include your project title and filenames.
+
+Open the hosted site on desktop Chrome and choose **Install SplatReel Studio** if available or use the browser’s install icon. The installed app caches the interface for offline use. The included sample requires a connection in the hosted edition. Phones show a desktop recommendation. Tablets can enter the editor directly.
+
+## Development disclosure and use at your own risk
+
+SplatReel Studio was developed with substantial assistance from OpenAI ChatGPT Codex. The repository owner is not a professional software developer and has not independently reviewed every part of the implementation. AI assistance does not replace testing, security review, or legal review.
+
+The software is provided "as is", without warranties to the extent permitted by applicable law. Use it at your own risk and keep backups of your work. This notice describes the project's status. It does not exclude liability or rights that applicable law does not allow anyone to waive.
+
+[Legal notice and contact](LEGAL.md) · [Privacy and cookie controls](PRIVACY.md) · [Report a security issue](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Documentation
 

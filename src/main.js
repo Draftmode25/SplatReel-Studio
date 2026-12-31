@@ -1,3 +1,4 @@
+import { setupSite } from './site'
 import { renderer } from './gpu'
 import { plan, detect, clamp, offsets } from './motion'
 import { compose, displayTitle } from './compose'
@@ -743,7 +744,7 @@ $('files').onchange = (e) => {
 }
 document.ondragover = (e) => {
   e.preventDefault()
-  if (!busy && !exporting) document.body.classList.add('drop')
+  if (gpu && !busy && !exporting) document.body.classList.add('drop')
 }
 document.ondragleave = (e) => {
   if (!e.relatedTarget) document.body.classList.remove('drop')
@@ -751,7 +752,7 @@ document.ondragleave = (e) => {
 document.ondrop = async (e) => {
   e.preventDefault()
   document.body.classList.remove('drop')
-  if (busy || exporting || $('modal').open) return
+  if (!gpu || busy || exporting || $('modal').open || $('siteDialog').open) return
   progress('Finding splats and camera files', 0.25)
   try {
     let entries = [...e.dataTransfer.items].filter((x) => x.kind === 'file')
@@ -1589,6 +1590,7 @@ document.onkeydown = (e) => {
   if (
     !initialized ||
     exporting ||
+    $('siteDialog').open ||
     $('modal').open ||
     ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)
   )
@@ -1968,7 +1970,9 @@ async function init() {
     return loadDemo({ ply: 0, bg: 0, axis: 'auto', poses: 0, limit: 6000000 })
   }
 }
-init().catch((e) => {
-  $('loading').hidden = true
-  report(e)
-})
+setupSite(() =>
+  init().catch((e) => {
+    $('loading').hidden = true
+    report(e)
+  })
+)

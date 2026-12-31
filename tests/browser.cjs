@@ -2,20 +2,25 @@ const { chromium } = require('playwright-core')
 const { once } = require('node:events')
 const { pathToFileURL } = require('node:url')
 const serve = require('../scripts/serve.cjs')
-module.exports = async function run(test, { offline = false, scale = 1, url } = {}) {
+module.exports = async function run(test, { offline = false, scale = 1, persistent = false, url } = {}) {
   const server = serve(0)
   await once(server, 'listening')
   let browser
   try {
     const errors = []
-    browser = await chromium.launch({
+    const options = {
       channel: process.env.BROWSER_CHANNEL || 'chrome',
       args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-    })
-    const page = await browser.newPage({
-      viewport: { width: 1600, height: 1000 },
-      deviceScaleFactor: scale,
-    })
+    }
+    browser = persistent
+      ? await chromium.launchPersistentContext('', options)
+      : await chromium.launch(options)
+    const page = persistent
+      ? await browser.newPage()
+      : await browser.newPage({
+          viewport: { width: 1600, height: 1000 },
+          deviceScaleFactor: scale,
+        })
     page.setDefaultTimeout(45000)
     page.on('pageerror', (e) => {
       console.error(e)

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>SplatReel Studio</title>
+  </head>
+  <body>
+    <script>
+      // Only the opted-in hosted site can load this tag. No project data enters this page.
+      if (
+        location.origin === 'https://splatreel.com' &&
+        window.parent !== window &&
+        location.search === '' &&
+        location.hash === ''
+      ) {
+        const choice = JSON.parse(localStorage.getItem('splatreel.analytics.v1'))
+        if (
+          choice?.allow === true &&
+          choice.expires > Date.now() &&
+          window.parent.location.origin === location.origin
+        ) {
+          const id = 'G-YYFX4SEMMY'
+          window.dataLayer = []
+          function gtag() {
+            window.dataLayer.push(arguments)
+          }
+          gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          })
+          gtag('js', new Date())
+          gtag('config', id, {
+            page_location: 'https://splatreel.com/',
+            page_title: 'SplatReel Studio',
+            page_referrer: '',
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            allow_enhanced_conversions: false,
+            cookie_expires: 15552000,
+            cookie_update: false,
+            cookie_domain: 'splatreel.com',
+            cookie_flags: 'SameSite=Lax;Secure',
+          })
+          const tag = document.createElement('script')
+          tag.async = true
+          tag.referrerPolicy = 'no-referrer'
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+          document.head.append(tag)
+        }
+      }
+    </script>
+  </body>
+</html>

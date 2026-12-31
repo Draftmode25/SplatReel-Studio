@@ -4,6 +4,16 @@
 
 [First video](#first-video) · [Prepare a dataset](#prepare-a-dataset) · [Choose a style](#choose-a-style) · [Camera](#camera) · [Timing and keys](#timing-and-keys) · [Export](#export) · [Projects](#projects) · [Troubleshooting](#troubleshooting)
 
+## Install the app
+
+Open [splatreel.com](https://splatreel.com/) in a regular desktop Chrome window. Select **Install SplatReel Studio** when offered, or select the install icon in the address bar. Confirm in Chrome. The app opens in a separate window with the dotted SplatReel logo. An existing installation, a private session or a managed browser can hide the install prompt.
+
+Once the first online load has cached the interface, you can launch it offline and work with your own local folders. For the fountain without a connection, use the standalone download. Installing the editor does not copy your project files. Save your project before updating the app.
+
+Phones show a desktop recommendation. Tablets go straight to the editor, where landscape orientation gives you more room. If your tablet identifies itself as a phone, use **Continue to Studio**.
+
+Optional traffic measurement is off until you allow it. Revisit **Cookie settings** on the welcome screen or **Cookies** in the editor sidebar to change your decision. See [Privacy](../PRIVACY.md) and the [legal notice and development disclosure](../LEGAL.md).
+
 ## First video
 
 Open the editor in a current desktop version of Chrome or Edge with hardware acceleration enabled. For an offline session, extract the release ZIP and open **SplatReel Studio.html**. No account or server is required for the offline file.

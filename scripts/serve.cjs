@@ -20,6 +20,10 @@ function serve(port = 4173) {
         '.html': 'text/html; charset=utf-8',
         '.webp': 'image/webp',
         '.svg': 'image/svg+xml',
+        '.webmanifest': 'application/manifest+json',
+        '.png': 'image/png',
+        '.js': 'text/javascript',
+        '.xml': 'application/xml',
         '.txt': 'text/plain; charset=utf-8',
       }[path.extname(filename)]
       res.writeHead(200, {

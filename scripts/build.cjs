@@ -1,9 +1,10 @@
 const fs = require('node:fs')
 const esbuild = require('esbuild')
+const site = require('./site.cjs')
 const read = (name) => fs.readFileSync(name, 'utf8')
 const b64 = (name) => fs.readFileSync(name).toString('base64')
 const files = ['Fountain.ply.gz', 'images.bin', 'background.webp']
-const css = read('src/style.css').replace(
+const css = (read('src/style.css') + '\n' + read('src/site.css')).replace(
   '__FONT__',
   b64('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
 )
@@ -21,6 +22,8 @@ const html = read('src/ui.html')
   .replace('__CSS__', () => css)
   .replace('__ICON__', Buffer.from(icon).toString('base64'))
   .replace('__THEME__', 'studio')
+  .replace('__LEGAL__', () => site.legal)
+  .replace('__PRIVACY__', () => site.privacy)
 const notices = ['lucide', 'mp4-muxer', '@fontsource-variable/inter']
   .map((lib) => lib + '\n' + read('node_modules/' + lib + '/LICENSE'))
   .join('\n\n')
@@ -43,9 +46,11 @@ for (const offline of [false, true]) {
   if (offline)
     js = js.replaceAll('__DEMO__', () => JSON.stringify(files.map((file) => b64('sample/' + file))))
   const page = html
+    .replace('__WEB_HEAD__', offline ? '' : site.head)
     .replace('__JS__', () => js.replace(/<\/script/gi, '<\\/script'))
     .replace('</body>', () => '<!--\n' + licenses.replaceAll('--', '- -') + '\n--></body>')
   const out = offline ? 'release/SplatReel Studio.html' : 'dist/index.html'
   fs.writeFileSync(out, page)
   console.log(out, fs.statSync(out).size, 'bytes')
 }
+site.publish(icon)

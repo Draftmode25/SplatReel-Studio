@@ -8,6 +8,9 @@
       content="Create animated point cloud reveals, camera flythroughs and MP4 videos from Gaussian PLY and COLMAP datasets in your browser."
     />
     <title>SplatReel Studio</title>
+    <meta name="theme-color" content="#151515" />
+    <meta name="referrer" content="no-referrer" />
+    __WEB_HEAD__
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,__ICON__" />
     <style>
       __CSS__
@@ -17,6 +20,14 @@
     <section id="welcome" role="dialog" aria-modal="true" aria-labelledby="introTitle">
       <div class="start">
         <div class="brand"><span class="brandmark"></span>SplatReel Studio</div>
+        <section id="phoneInfo">
+          <h1 id="phoneTitle">Open on a desktop</h1>
+          <p>
+            SplatReel Studio isn’t designed for phones. Open <strong>splatreel.com</strong> on a computer
+            to edit and export your video.
+          </p>
+          <button id="phoneContinue" class="plain">Using a tablet? Continue to Studio</button>
+        </section>
         <div id="dropZone">
           <svg class="folderArt" viewBox="0 0 190 118" aria-hidden="true">
             <defs>
@@ -53,8 +64,26 @@
           ><span></span
           ><button class="plain" id="resume"><i data-lucide="folder-open"></i>Open project</button>
         </div>
+        <button class="plain" id="installApp" hidden>Install SplatReel Studio</button>
+        <section id="analyticsInvite" hidden aria-label="Optional analytics">
+          <p>
+            Allow Google Analytics cookies to measure visits and device types? Google may process data in
+            the US. Your files stay on your device.
+            <button data-notice="noticePrivacy" class="textLink">Privacy details</button>
+          </p>
+          <div class="decision">
+            <button data-consent="no">Decline</button><button data-consent="yes">Allow analytics</button>
+          </div>
+        </section>
+        <div class="privacy">
+          <span><i data-lucide="shield-check"></i> Files stay on this device</span>
+          <button class="textLink" data-notice="noticeLegal">Legal notice</button>
+          <button class="textLink" data-notice="noticePrivacy">Privacy</button>
+          <button class="textLink" data-analytics data-notice="noticeChoice" hidden>
+            Cookie settings
+          </button>
+        </div>
       </div>
-      <div class="privacy"><i data-lucide="shield-check"></i>Files stay on this device</div>
     </section>
     <header inert>
       <div class="brand"><span class="brandmark"></span>SplatReel Studio</div>
@@ -112,7 +141,11 @@
           </button>
         </div>
         <div class="spacer"></div>
-        <footer><i data-lucide="shield-check"></i> Files stay on this device</footer>
+        <footer class="siteLinks">
+          <button class="textLink" data-notice="noticeLegal">Legal notice</button>
+          <button class="textLink" data-notice="noticePrivacy">Privacy</button>
+          <button class="textLink" data-analytics data-notice="noticeChoice" hidden>Cookies</button>
+        </footer>
       </aside>
       <section id="stage">
         <div class="bar">
@@ -210,6 +243,36 @@
       hidden
       accept="image/*"
     />
+    <dialog id="siteDialog" aria-label="Site information">
+      <div class="noticeNav">
+        <button class="textLink" data-notice="noticeLegal">Legal notice</button>
+        <button class="textLink" data-notice="noticePrivacy">Privacy</button>
+        <button class="textLink" data-analytics data-notice="noticeChoice" hidden>Cookies</button>
+        <button id="noticeClose">Close</button>
+      </div>
+      <div id="noticeBody">
+        <article id="noticeLegal" hidden>__LEGAL__</article>
+        <article id="noticePrivacy" hidden>
+          __PRIVACY__<button data-analytics hidden data-notice="noticeChoice">Manage cookies</button>
+        </article>
+        <article id="noticeChoice" hidden>
+          <h1>Cookie settings</h1>
+          <p id="choiceState"></p>
+          <p>
+            Allow Google Analytics to use cookies to count visits and report device types and approximate
+            location. Google may process this information in the US. No datasets, filenames or project
+            titles are sent.
+          </p>
+          <p>
+            Both choices last up to 180 days. Decline to turn analytics off and remove its cookies. The
+            editor works either way.
+          </p>
+          <div class="decision">
+            <button data-consent="no">Decline</button><button data-consent="yes">Allow analytics</button>
+          </div>
+        </article>
+      </div>
+    </dialog>
     <dialog id="modal"><div id="modalContent"></div></dialog>
     <script>
       __JS__

@@ -1,0 +1,211 @@
+.start {
+  padding: 44px 0 30px;
+}
+.privacy,
+.siteLinks,
+.noticeNav,
+.decision {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+}
+.privacy {
+  position: static;
+  margin: 24px auto 0;
+  color: #adadad;
+  line-height: 1.55;
+}
+.privacy span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+button.textLink {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  height: auto;
+  border-radius: 2px;
+  font-size: inherit;
+  font-weight: 500;
+  color: #c6c6c6;
+}
+button.textLink:hover,
+#siteDialog a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+footer.siteLinks {
+  font-size: 11px;
+  padding: 14px 6px;
+  gap: 10px;
+}
+#analyticsInvite {
+  padding: 15px 20px 16px;
+  border-radius: 13px;
+  background: #1c1c1ee6;
+  border: 1px solid #363638;
+  margin-top: 22px;
+}
+#analyticsInvite p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #bdbdbd;
+  line-height: 1.55;
+}
+#analyticsInvite .textLink {
+  color: white;
+  text-decoration: underline;
+}
+.decision button {
+  min-width: 130px;
+}
+#installApp {
+  margin-top: 10px;
+  font-size: 12px;
+}
+#siteDialog {
+  padding: 0;
+  width: min(670px, 94vw);
+  max-width: 94vw;
+  max-height: 88dvh;
+  overflow: hidden;
+  border: 1px solid #454545;
+  background: #19191b;
+  color: #eee;
+  border-radius: 15px;
+}
+#siteDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.noticeNav {
+  padding: 14px 22px;
+  border-bottom: 1px solid #383838;
+  flex-wrap: nowrap;
+  font-size: 12px;
+  gap: 15px;
+}
+#noticeClose {
+  margin-left: auto;
+  height: 30px;
+}
+#noticeBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 28px 30px;
+}
+#noticeBody h1,
+#noticeBody h2 {
+  color: #fff;
+  margin: 0 0 12px;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  display: block;
+  text-transform: none;
+}
+#noticeBody h1 {
+  font-size: 23px;
+}
+#noticeBody h2 {
+  font-size: 17px;
+  margin-top: 22px;
+}
+#noticeBody p,
+#noticeBody li {
+  line-height: 1.67;
+  font-size: 13px;
+  color: #cecece;
+  overflow-wrap: anywhere;
+}
+#noticeBody a {
+  color: white;
+  text-underline-offset: 3px;
+}
+#noticeBody .decision {
+  margin-top: 25px;
+}
+#phoneInfo {
+  display: none;
+}
+body.phone {
+  min-width: 0;
+  min-height: 0;
+  display: block;
+}
+.phone #phoneInfo {
+  display: block;
+  padding: 28px 18px;
+  border: 1px solid #414144;
+  background: #1d1d20;
+  border-radius: 18px;
+}
+.phone #phoneInfo h1 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+.phone #phoneInfo p {
+  line-height: 1.65;
+  color: #c6c6c6;
+  margin: 14px auto;
+  max-width: 36ch;
+  font-size: 14px;
+}
+.phone #phoneInfo strong {
+  color: #fafafa;
+}
+.phone #phoneContinue {
+  font-size: 12px;
+  white-space: normal;
+}
+.phone .start {
+  width: min(460px, 90vw);
+  padding: 36px 0;
+}
+.phone #dropZone,
+.phone .alternatives,
+.phone header,
+.phone main,
+.phone #transport,
+.phone #analyticsInvite {
+  display: none;
+}
+.phone .privacy span {
+  width: 100%;
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  .noticeNav {
+    padding: 12px;
+    gap: 11px;
+    font-size: 11px;
+  }
+  #noticeBody {
+    padding: 16px;
+  }
+  .decision button {
+    min-width: 108px;
+  }
+}
+@media (max-height: 750px) {
+  .start {
+    padding: 20px 0;
+  }
+  .start .brand {
+    margin-bottom: 18px;
+  }
+  #dropZone {
+    padding: 20px;
+  }
+  #dropZone .folderArt {
+    height: 80px;
+  }
+  .alternatives,
+  .privacy,
+  #analyticsInvite {
+    margin-top: 12px;
+  }
+}
