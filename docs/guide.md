@@ -1,6 +1,6 @@
 # SplatReel Studio user guide
 
-[Open the editor](https://draftmode25.github.io/splatreel/) · [Quick start](../README.md#quick-start) · [Offline download](https://github.com/Draftmode25/splatreel/releases/latest)
+[Open the editor](https://splatreel.com/) · [Quick start](../README.md#quick-start) · [Offline download](https://github.com/Draftmode25/SplatReel-Studio/releases/latest)
 
 [First video](#first-video) · [Prepare a dataset](#prepare-a-dataset) · [Choose a style](#choose-a-style) · [Camera](#camera) · [Timing and keys](#timing-and-keys) · [Export](#export) · [Projects](#projects) · [Troubleshooting](#troubleshooting)
 
@@ -158,4 +158,4 @@ Use **Open project** and select the JSON. If asked, choose the same dataset root
 | Export fails | Try 1080p or 720p at 30 fps with Working set and Single sample. If AAC is unavailable, remove the soundtrack and export silent video. |
 | Sample download fails | Retry online or use the standalone release. You can still import your own local folder. |
 
-If a problem persists, [open an issue](https://github.com/Draftmode25/splatreel/issues). Include the browser, GPU, working set, model size, steps and exact error. Remove private filenames and locations from screenshots before posting.
+If a problem persists, [open an issue](https://github.com/Draftmode25/SplatReel-Studio/issues). Include the browser, GPU, working set, model size, steps and exact error. Remove private filenames and locations from screenshots before posting.

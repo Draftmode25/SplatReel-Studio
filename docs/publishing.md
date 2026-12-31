@@ -1,16 +1,16 @@
 # Publishing SplatReel Studio
 
-The public editor runs at [draftmode25.github.io/splatreel](https://draftmode25.github.io/splatreel/). It uses relative asset paths so the same build works at the root of a custom domain.
+The public editor runs at [splatreel.com](https://splatreel.com/). It uses relative asset paths so the same build works at the root of a custom domain.
 
 ## Publish a change
 
-Push to `main` after testing. [The Pages workflow](../.github/workflows/pages.yml) installs the locked dependencies, builds both editions and publishes only `dist/`. Follow progress in [Actions](https://github.com/Draftmode25/splatreel/actions). In [repository Pages settings](https://github.com/Draftmode25/splatreel/settings/pages), the source should be **GitHub Actions**. You can rerun the workflow from Actions without changing files.
+Push to `main` after testing. [The Pages workflow](../.github/workflows/pages.yml) installs the locked dependencies, builds both editions and publishes only `dist/`. Follow progress in [Actions](https://github.com/Draftmode25/SplatReel-Studio/actions). In [repository Pages settings](https://github.com/Draftmode25/SplatReel-Studio/settings/pages), the source should be **GitHub Actions**. You can rerun the workflow from Actions without changing files.
 
 For a versioned offline release, run `npm ci`, `npm run build` and `npm test`. Package `release/SplatReel Studio.html` with the license, third-party notices and sample notice. Create a GitHub release from the tested commit and attach the ZIP. Open the extracted HTML with networking disabled to verify the bundled sample.
 
 ## Connect splatreel.com
 
-Keep the default address until the domain is registered and you control its DNS. The DNS dashboard is usually at the registrar unless you changed nameservers. Record any existing settings first. Preserve email, verification and unrelated subdomain records.
+The site uses GitHub Pages with DNS managed in Cloudflare. The following steps document the setup for recovery. The domain has already been verified on the Draftmode25 account. Record any existing settings first. Preserve email, verification and unrelated subdomain records.
 
 ### 1. Verify ownership on GitHub
 
@@ -20,11 +20,11 @@ Wait for the TXT record to appear, return to GitHub and click **Verify**. Leave 
 
 ### 2. Set the address in the repository
 
-In [splatreel > Settings > Pages](https://github.com/Draftmode25/splatreel/settings/pages), enter `splatreel.com` under **Custom domain** and save. Do this before routing web traffic. The GitHub Actions deployment stores the domain in Pages settings. It needs no CNAME file in the source tree.
+In [SplatReel-Studio > Settings > Pages](https://github.com/Draftmode25/SplatReel-Studio/settings/pages), enter `splatreel.com` under **Custom domain** and save. Do this before routing web traffic. The GitHub Actions deployment stores the domain in Pages settings. It needs no CNAME file in the source tree.
 
 ### 3. Point the domain at Pages
 
-Set the following records in the DNS dashboard. Use the default TTL. Most providers use `@` or a blank host to mean the bare domain.
+Set the following web records in the DNS dashboard. In Cloudflare select **DNS only** and leave TTL on Auto. Most providers use `@` or a blank host to mean the bare domain.
 
 | Type | Name | Target |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Replace conflicting parking or redirect records for these two web hosts. Check f
 
 Wait for the Pages DNS check to pass and select **Enforce HTTPS** when available. DNS and certificate provisioning can take up to 24 hours. Open `https://splatreel.com` and `https://www.splatreel.com` in a private window. Both should lead to the editor on the bare domain. Try the sample to check the asset paths.
 
-If this fails, compare the DNS results with the table and check the [latest Pages deployment](https://github.com/Draftmode25/splatreel/actions). On Windows, use these commands in PowerShell.
+If this fails, compare the DNS results with the table and check the [latest Pages deployment](https://github.com/Draftmode25/SplatReel-Studio/actions). On Windows, use these commands in PowerShell.
 
 ```powershell
 Resolve-DnsName splatreel.com -Type A
@@ -48,4 +48,4 @@ Resolve-DnsName www.splatreel.com -Type CNAME
 Resolve-DnsName _github-pages-challenge-Draftmode25.splatreel.com -Type TXT
 ```
 
-Once the domain is working, update the repository website link and editor links in the README and user guide. If you ever disconnect the domain, remove its DNS routing to Pages before releasing the domain assignment on GitHub.
+If you ever disconnect the domain, remove its DNS routing to Pages before releasing the domain assignment on GitHub.

@@ -2,7 +2,7 @@
 
 Turn a 3D Gaussian splat into a short reveal video. Watch the point cloud build along a capture path, move into the rendered scene, and export a looping MP4. SplatReel Studio runs in a desktop browser and processes your files on your device.
 
-**[Open the editor](https://draftmode25.github.io/splatreel/)** · [Download the offline edition](https://github.com/Draftmode25/splatreel/releases/latest) · [Illustrated user guide](docs/guide.md)
+**[Open the editor](https://splatreel.com/)** · [Download the offline edition](https://github.com/Draftmode25/SplatReel-Studio/releases/latest) · [Illustrated user guide](docs/guide.md)
 
 [![SplatReel Studio showing a moving camera, a 360-degree inset and the fountain taking shape in the point cloud](docs/images/studio.png)](docs/images/studio.png)
 
