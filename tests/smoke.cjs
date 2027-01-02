@@ -6,12 +6,18 @@ async function smoke(offline, url) {
     async (p, requests) => {
       assert.equal(await p.title(), 'SplatReel Studio')
       assert(!requests.some((r) => r.includes('/sample/')))
+      if (await p.isVisible('#analyticsInvite')) await p.click('#analyticsInvite [data-consent=no]')
       await p.click('#example')
       await p.waitForSelector('#welcome', { state: 'hidden', timeout: 120000 })
       assert.match(await p.innerText('#stats'), /380,000 splats/)
       if (offline) assert.equal(requests.length, 0)
       else assert.equal(requests.filter((r) => r.includes('/sample/')).length, 3)
       const tab = (name) => p.getByRole('button', { name, exact: true }).click()
+      await tab('Sound')
+      await p.waitForFunction(() =>
+        document.querySelector('#soundStatus')?.textContent.includes('Stereo')
+      )
+      assert.equal(await p.isChecked('#soundOn'), true)
       await p.click('[data-id=survey]')
       await tab('Camera')
       await p.selectOption('#mode', 'orbit')

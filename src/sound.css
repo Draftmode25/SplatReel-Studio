@@ -1,0 +1,168 @@
+#tabs:has(#soundTab:not([hidden])) {
+  gap: 0;
+  justify-content: space-between;
+}
+#soundPanel .switch {
+  margin: 0;
+  font-weight: 600;
+}
+#soundStatus {
+  margin-top: 4px;
+}
+.soundPick,
+.soundActions,
+.mixModes {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  margin: 13px 0;
+}
+.soundPick select {
+  min-width: 0;
+  flex: 1;
+}
+.soundPick button,
+.soundActions button,
+.soundFoot button,
+.mixModes button {
+  font-size: 11.5px;
+  padding: 0 10px;
+  gap: 6px;
+}
+#soundPanel svg {
+  width: 14px;
+  height: 14px;
+}
+#waveBox {
+  background: #111214;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: crosshair;
+  margin: 11px 0 9px;
+  touch-action: none;
+}
+#mixWave {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+#mixCursor {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 1.5px;
+  background: white;
+  pointer-events: none;
+}
+.mixLine {
+  display: grid;
+  grid-template-columns: 74px minmax(28px, 1fr) 56px;
+  gap: 8px;
+  align-items: center;
+  font-size: 11.5px;
+  min-height: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.mixLine > label {
+  margin-top: 0;
+}
+.mixLine.stem {
+  grid-template-columns: 20px 1fr minmax(30px, 1fr) 60px;
+  gap: 6px;
+}
+.mixLine .exact {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding: 3px 4px;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.mixLine .exact input[type='number'] {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+  font-size: 11px;
+  line-height: 15px;
+}
+.mixLine .exact:focus-within {
+  border-color: var(--accent);
+}
+.mixLine button {
+  height: 26px;
+  width: 22px;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.mixLine button:hover {
+  background: #373737;
+}
+.mixLine[data-muted='true'] > *:not(button) {
+  opacity: 0.44;
+}
+.mixLine[data-muted='true'] button {
+  color: #999;
+}
+.mixModes {
+  background: #151515;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+  margin: 0 0 10px;
+}
+.mixModes button {
+  height: 26px;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.mixModes button[aria-pressed='true'] {
+  background: #363636;
+  color: white;
+}
+.soundActions {
+  margin-bottom: 0;
+}
+#soundPanel .note {
+  margin-top: 7px;
+}
+.soundFoot .wide {
+  margin-top: 0;
+}
+@media (max-width: 1350px) {
+  #right #soundPanel .section {
+    padding: 14px 12px;
+  }
+  .mixLine.stem {
+    grid-template-columns: 18px 76px 1fr 56px;
+    gap: 5px;
+  }
+}
+
+.mixModes button {
+  padding: 0 4px;
+}
+#soundPanel .stem select {
+  grid-column: 3/-1;
+  min-width: 0;
+  width: 100%;
+  height: 27px;
+  font-size: 11px;
+  padding-left: 6px;
+}
+
+.humTiming {
+  grid-column: 3 / -1;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Added automatic soundtracks to the browser and offline editor. New projects start with sound enabled. Older projects without sound settings open silently.
+- Choose Glass, Dew, Timber or Carbon. Each mix pairs an original melody and chords with a steady hum, camera accents, ambience and a timed reveal.
+- Adjust ten layers, choose instruments and effects, change timing and save the mix with your project. Export a stereo WAV or include audio in the MP4.
+- Added rounded desktop and mobile icons, native Windows shortcut sizes and search favicons since 1.1.2.
+
 ## 1.1.2
 
 - Moved the public contact for legal, privacy and security enquiries to the SplatReel domain.

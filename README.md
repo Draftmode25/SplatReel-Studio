@@ -12,8 +12,9 @@ Turn a 3D Gaussian splat into a short reveal video. Watch the point cloud build 
 2. For your own scene, choose the final splat, optional COLMAP poses and optional background. Click **Create animation**.
 3. Pick **Trail scan**, **Orbit build** or **Split view**. Press **Space** to play. Click the timeline to inspect the transition.
 4. Choose an aspect ratio above the preview. In **Look**, adjust the color and marker. In **Camera**, set the route or orbit. In **Timing**, set the length. Click any slider value to type an exact number.
-5. Click **Save** to download your project settings. Keep the dataset and audio with the project.
-6. Choose **Export video**. For a quick check use **360p**, **24 fps**, **Working set** and **Single sample**. For the finished video, try **1080p**, **30 fps**, **Full** and **Studio**.
+5. Open **Sound** to choose a profile. Click **New mix** to hear another variation, or switch **Auto soundtrack** off for a silent video.
+6. Click **Save** to download your settings, including the generated mix. Keep your dataset and any imported audio with the project.
+7. Choose **Export video**. For a quick check use **360p**, **24 fps**, **Working set** and **Single sample**. For the finished video, try **1080p**, **30 fps**, **Full** and **Studio**.
 
 ## Choose a reveal
 
@@ -26,6 +27,14 @@ Turn a 3D Gaussian splat into a short reveal video. Watch the point cloud build 
 The marker and the inset are independent. For example, pair a single frustum with an equirectangular view. A scene with no poses gets a generated orbit.
 
 [![Fixed cameras surrounding the fountain during Orbit build](docs/images/orbit.png)](docs/images/orbit.png)
+
+## Sound designer
+
+SplatReel composes music on your device and times the effects to the scan, camera movement and reveal. Choose **Glass**, **Dew**, **Timber** or **Carbon**. Adjust **Melody** and **Chords** separately, click a speaker to mute a layer, and click the waveform to jump to a cue. **Save WAV** downloads a stereo mix. **Export video** includes the active soundtrack.
+
+[![Sound inspector showing the waveform and ten layer controls](docs/images/sound.png)](docs/guide.md#sound-designer)
+
+[Learn how to edit sound and use your own audio](docs/guide.md#sound-designer)
 
 ## Requirements and privacy
 
@@ -64,4 +73,4 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The build produces the host
 
 ## License and credits
 
-The source code is available under the [MIT License](LICENSE). The [Lucerne fountain example](sample/README.md) is a reduced scan by Draftmode25 and carries separate terms. The build includes notices for Lucide, Inter and mp4-muxer. See [third-party notices](THIRD-PARTY-NOTICES.txt).
+The source code is available under the [MIT License](LICENSE). The [Lucerne fountain example](sample/README.md) is a reduced scan by Draftmode25 and carries separate terms. The [bundled effects](effects/README.md) are included for use in soundtracks and exports. The build includes notices for Lucide, Inter and mp4-muxer. See [third-party notices](THIRD-PARTY-NOTICES.txt).

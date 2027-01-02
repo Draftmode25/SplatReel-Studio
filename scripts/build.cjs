@@ -1,10 +1,11 @@
 const fs = require('node:fs')
 const esbuild = require('esbuild')
+const bank = require('./sound-bank.cjs')()
 const site = require('./site.cjs')
 const read = (name) => fs.readFileSync(name, 'utf8')
 const b64 = (name) => fs.readFileSync(name).toString('base64')
 const files = ['Fountain.ply.gz', 'images.bin', 'background.webp']
-const css = (read('src/style.css') + '\n' + read('src/site.css')).replace(
+const css = (read('src/style.css') + '\n' + read('src/site.css') + '\n' + read('src/sound.css')).replace(
   '__FONT__',
   b64('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
 )
@@ -26,14 +27,21 @@ const html = read('src/ui.html')
 const notices = ['lucide', 'mp4-muxer', '@fontsource-variable/inter']
   .map((lib) => lib + '\n' + read('node_modules/' + lib + '/LICENSE'))
   .join('\n\n')
-const licenses = [read('LICENSE'), read('sample/README.md'), notices].join('\n\n')
+const licenses = [read('LICENSE'), read('sample/README.md'), read('effects/README.md'), notices].join(
+  '\n\n'
+)
 fs.mkdirSync('dist/sample', { recursive: true })
 fs.mkdirSync('release', { recursive: true })
 fs.writeFileSync('dist/licenses.txt', licenses)
 fs.writeFileSync('dist/favicon.svg', icon)
 for (const file of files) fs.copyFileSync('sample/' + file, 'dist/sample/' + file)
 for (const offline of [false, true]) {
-  const define = { __WORKER__: JSON.stringify(read('src/worker.js')), __OFFLINE__: String(offline) }
+  const define = {
+    __EFFECTS__: JSON.stringify(bank),
+    __SCORE_WORKER__: JSON.stringify(read('src/score-worker.js')),
+    __WORKER__: JSON.stringify(read('src/worker.js')),
+    __OFFLINE__: String(offline),
+  }
   let js = esbuild.buildSync({
     entryPoints: ['src/main.js'],
     bundle: true,

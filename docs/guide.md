@@ -2,7 +2,7 @@
 
 [Open the editor](https://splatreel.com/) · [Quick start](../README.md#quick-start) · [Offline download](https://github.com/Draftmode25/SplatReel-Studio/releases/latest)
 
-[First video](#first-video) · [Prepare a dataset](#prepare-a-dataset) · [Choose a style](#choose-a-style) · [Camera](#camera) · [Timing and keys](#timing-and-keys) · [Export](#export) · [Projects](#projects) · [Troubleshooting](#troubleshooting)
+[First video](#first-video) · [Prepare a dataset](#prepare-a-dataset) · [Choose a style](#choose-a-style) · [Camera](#camera) · [Timing and keys](#timing-and-keys) · [Sound designer](#sound-designer) · [Export](#export) · [Projects](#projects) · [Troubleshooting](#troubleshooting)
 
 ## Install the app
 
@@ -133,6 +133,36 @@ Drag the preview to rotate, Shift-drag to pan, or scroll to zoom. These actions 
 
 Click outside an input before using playback shortcuts. The playback speed menu changes the preview rate. Change **Duration** to change the exported length.
 
+## Sound designer
+
+New animations open with **Auto soundtrack** enabled. Select **Sound** in the Inspector or **Sound designer** in the sidebar. Wait for the waveform, then press **Space**. Click or drag across the waveform to check a cue against the video. The colors mark the same phases as the timeline.
+
+[![Sound inspector with a waveform, profile selector and layer levels](images/sound.png)](images/sound.png)
+
+### Choose a sound
+
+| Profile | Musical character |
+| --- | --- |
+| Glass | Crystal bells and airy chords |
+| Dew | Soft harp and a warm sustained pad |
+| Timber | Wooden mallets and strings |
+| Carbon | Electric keys and a darker pad |
+
+**Auto** starts with Dew for an orbit and Glass for a flythrough. **New mix** writes a new variation while keeping your profile, levels, timing and source choices. Each variation uses one steady tuning throughout the video. Moving a phase divider or changing the duration schedules the music and effects again.
+
+### Fine-tune the mix
+
+- **Levels** controls ten layers. Lower **Ambience** if the surroundings mask the melody. Mute **Melody** and **Chords** for effects only. Use the speaker beside a layer to mute it without losing its setting.
+- **Offsets** moves cues up to 1,000 milliseconds earlier or later. A negative value brings a cue forward. The hum runs continuously. A cue moved across the loop boundary wraps around.
+- **Sources** lets you pick an instrument or effect for one layer. Choose the entry beginning with **Kit** to follow the profile again.
+- **Master** sets the output level. **Tick rate** changes how often camera accents play. **Reset mix** restores the default controls for the current variation.
+
+### Save or replace the soundtrack
+
+**Save WAV** exports the generated mix as 48 kHz stereo audio. **Save** keeps the variation and settings in your project so you can edit it again. Projects saved before the sound designer open with automatic audio off.
+
+**Import audio file** replaces the generated mix with your own track. Use a file you have permission to publish. Turning **Auto soundtrack** back on removes the imported track from the session. For a silent MP4, turn off the generated mix or remove the imported file. Check the audio status in the export dialog.
+
 ## Export
 
 [![MP4 export dialog with resolution, frame rate, model detail and motion sampling controls](images/export.png)](images/export.png)
@@ -147,13 +177,13 @@ Choose **9:16**, **4:5**, **1:1** or **16:9** above the preview. Resolution sets
 
 **Working set** renders the loaded preview. **Full** loads high-precision geometry and available SH terms up to 30 million splats, then restores the preview. **Studio** combines several samples for smoother motion. Higher resolution, frame rate and sample counts cost render time and memory.
 
-Choose **Add soundtrack** to attach a local audio track you have permission to use. Audio export requires AAC support. Keep the tab open while rendering. The MP4 downloads when complete. Check the first and last frames and listen across the seam, especially with a custom soundtrack.
+MP4 sound requires AAC support. If unavailable, use **Save WAV** and export a silent MP4. Keep the tab open while rendering. The MP4 downloads when complete. Check the first and last frames and listen across the seam, especially with a custom soundtrack.
 
 ## Projects
 
 **Save** downloads a `.splatreel.json` file with settings, keys and relative asset references. Keep the dataset folder and any external image or audio beside it. The JSON contains no scan, audio or video. Rename the project in the header before saving different versions.
 
-Use **Open project** and select the JSON. If asked, choose the same dataset root. Reattach external images and soundtracks. Earlier version 1 `.splatcut.json` settings are accepted. Sample projects load the included fountain.
+Use **Open project** and select the JSON. If asked, choose the same dataset root. Reattach external images and imported audio. Generated soundtracks reopen automatically. Earlier version 1 `.splatcut.json` settings are accepted. Sample projects load the included fountain.
 
 ## Troubleshooting
 

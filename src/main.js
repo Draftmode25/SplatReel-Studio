@@ -1,3 +1,4 @@
+import { createSound } from './sound-panel'
 import { setupSite } from './site'
 import { renderer } from './gpu'
 import { plan, detect, clamp, offsets } from './motion'
@@ -13,6 +14,10 @@ import {
   Layers3,
   FolderPlus,
   LayoutTemplate,
+  Volume2,
+  VolumeX,
+  Shuffle,
+  Download,
   Music2,
   X,
   ShieldCheck,
@@ -44,6 +49,10 @@ const icons = () =>
       Layers3,
       FolderPlus,
       LayoutTemplate,
+      Volume2,
+      VolumeX,
+      Shuffle,
+      Download,
       Music2,
       X,
       ShieldCheck,
@@ -313,8 +322,23 @@ let worker,
   requests = new Map(),
   seq = 0,
   localAudio,
-  ac,
   audioUrl
+const sound = createSound({
+  scene: () => ({ s, g }),
+  seek,
+  position: () => ({
+    time: playing
+      ? base * s.duration + ((performance.now() - anchor) / 1000) * +$('rate').value
+      : t * s.duration,
+    playing,
+    rate: +$('rate').value,
+    loop,
+  }),
+  removeFile: () => $('removeAudio').click(),
+  save: (blob) => download(blob, filename() + '-soundtrack.wav'),
+  error: report,
+  icons,
+})
 const screen = $('screen'),
   ctx = screen.getContext('2d', { alpha: false })
 // Never expose the cleared intermediate canvas during an asynchronous sort.
@@ -442,7 +466,11 @@ async function openScene(next, choice, settings) {
     resetWorker()
     await readModel(sel.limit)
     await background()
+    if (localAudio && settings !== s) $('removeAudio').click()
+    const keepFile = !!localAudio
     s = { ...defaultState, ...detect(meta, 0), name: next.name, keys: [], ...settings }
+    sound.init(settings?.sound, !!settings)
+    if (keepFile) sound.file(true)
     if (s.preset === 'survey' && s.marker === 'cone') s.marker = 'array'
     if (s.track >= meta.tracks.length) s.track = 0
     if (!meta.tracks.length) s.mode = 'orbit'
@@ -1017,6 +1045,7 @@ function renderUI() {
   all('.preset').forEach((b) => {
     drawThumb(b.querySelector('canvas'), b.dataset.id)
     b.onclick = () => {
+      pause()
       const preset = b.dataset.id
       Object.assign(
         s,
@@ -1316,6 +1345,7 @@ function renderUI() {
     timeline()
   }
   for (let el of all('#right input:not(.exactValue),#right select')) {
+    if (el.closest('#soundPanel')) continue
     let k = el.id
     if (el.type === 'range') bindExact(el)
     el[el.type === 'number' ? 'onchange' : 'oninput'] = () => {
@@ -1330,7 +1360,10 @@ function renderUI() {
         pause()
         v = clamp(v, 3, 120)
       }
-      if (['scan', 'reveal', 'back'].includes(k)) v = timing(k, v)
+      if (['scan', 'reveal', 'back'].includes(k)) {
+        pause()
+        v = timing(k, v)
+      }
       s[k] = v
       if (el.type === 'range') {
         el.value = v
@@ -1364,6 +1397,7 @@ function renderUI() {
         dirty = true
       })
   )
+  sound.panel()
   icons()
   timeline()
   clock()
@@ -1385,13 +1419,15 @@ all('#tabs button').forEach(
     (b.onclick = () => {
       tab = i
       all('#tabs button').forEach((a, j) => a.classList.toggle('active', j === i))
-      ;['lookPanel', 'motion', 'timing'].forEach((p, j) => ($(p).hidden = i !== j))
+      $('right').scrollTop = 0
+      ;['lookPanel', 'motion', 'timing', 'soundPanel'].forEach((p, j) => ($(p).hidden = i !== j))
     })
 )
 $('reset').onclick = () => {
   if (!meta) return
+  pause()
   const { name, ratio, track } = s
-  s = { ...defaultState, name, ratio, track, ...detect(meta, track), keys: [] }
+  s = { ...defaultState, sound: s.sound, name, ratio, track, ...detect(meta, track), keys: [] }
   t = 0.24
   updatePlan(true)
   renderUI()
@@ -1432,6 +1468,7 @@ $('expand').onclick = () => {
 new ResizeObserver(resize).observe($('viewport'))
 
 function clock() {
+  sound.clock(t)
   let fmt = (x) =>
     String(Math.floor(x / 60)).padStart(2, '0') + ':' + (x % 60).toFixed(2).padStart(5, '0')
   $('clock').innerHTML = '<strong>' + fmt(t * s.duration) + '</strong> / ' + fmt(s.duration)
@@ -1439,6 +1476,7 @@ function clock() {
   $('trash').disabled = !s.keys.some((k) => Math.abs(k.t - t) < 0.003)
 }
 function timeline() {
+  sound.sync()
   let ts = [0, s.scan, s.reveal, s.back, 1]
   $('ruler').innerHTML = Array.from(
     { length: 11 },
@@ -1553,6 +1591,7 @@ screen.onwheel = (e) => {
 function pause() {
   if (!playing) return
   playing = false
+  sound.stop()
   localAudio?.pause()
   $('play').innerHTML = '<i data-lucide="play"></i>'
   icons()
@@ -1565,6 +1604,7 @@ function play() {
   anchor = performance.now()
   base = t
   playing = true
+  sound.start()
   if (localAudio) {
     localAudio.currentTime = t * s.duration
     localAudio.playbackRate = +$('rate').value
@@ -1576,6 +1616,7 @@ function play() {
 $('play').onclick = play
 $('loop').onclick = () => {
   loop = !loop
+  if (playing && sound.enabled()) sound.start()
   $('loop').classList.toggle('active', loop)
 }
 $('rate').onchange = () => {
@@ -1734,7 +1775,7 @@ $('projectFile').onchange = async (e) => {
     choose()
   }
 }
-$('audioBtn').onclick = () => $('audioFile').click()
+$('audioBtn').onclick = () => $('soundTab').click()
 $('removeAudio').onclick = () => {
   pause()
   localAudio = null
@@ -1742,6 +1783,10 @@ $('removeAudio').onclick = () => {
   $('audioBtn').querySelector('span').textContent = 'Add soundtrack'
   $('audioFile').value = ''
   $('removeAudio').hidden = true
+  if (s.sound) {
+    s.sound.enabled = false
+    sound.file(false)
+  }
 }
 $('audioFile').onchange = (e) => {
   let file = e.target.files[0]
@@ -1752,6 +1797,7 @@ $('audioFile').onchange = (e) => {
   localAudio = new Audio(audioUrl)
   $('audioBtn').querySelector('span').textContent = file.name
   $('removeAudio').hidden = false
+  sound.file(true)
 }
 
 let canceled = false
@@ -1770,7 +1816,7 @@ $('export').onclick = () => {
       ' · ' +
       s.duration +
       ' seconds · ' +
-      (localAudio ? 'Stereo soundtrack' : 'Silent') +
+      (sound.enabled() ? 'Auto soundtrack · Stereo' : localAudio ? 'Stereo soundtrack' : 'Silent') +
       '</div>' +
       pick(
         'resolution',
@@ -1822,7 +1868,7 @@ async function encode(width, fps, quality, samples) {
     audio,
     restored = false
   const target = new ArrayBufferTarget(),
-    useAudio = !!localAudio
+    useAudio = !!localAudio || sound.enabled()
   showModal(
     '<h2>Rendering video</h2><div id="exportStatus" class="note">Preparing encoder</div><progress max="1" id="exportProgress"></progress><div class="actions"><button id="cancel">Cancel</button></div>'
   )
@@ -1863,7 +1909,9 @@ async function encode(width, fps, quality, samples) {
         throw Error('AAC unavailable. Use Chrome or remove the soundtrack for silent export.')
       let ac = new OfflineAudioContext(2, Math.round((n / fps) * 48000), 48000),
         source = ac.createBufferSource()
-      source.buffer = await ac.decodeAudioData(await $('audioFile').files[0].arrayBuffer())
+      source.buffer = sound.enabled()
+        ? await sound.buffer()
+        : await ac.decodeAudioData(await $('audioFile').files[0].arrayBuffer())
       source.connect(ac.destination)
       source.start()
       const track = await ac.startRendering()

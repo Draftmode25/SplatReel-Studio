@@ -20,6 +20,8 @@ Copyright © 2026 Draftmode25 and SplatReel Studio contributors. The [MIT licens
 
 The [Lucerne fountain sample](https://github.com/Draftmode25/SplatReel-Studio/blob/main/sample/README.md) has separate terms. You may try the editor, make test renders and redistribute the unchanged sample with the software and its notice. Contact the operator for other uses of the scan.
 
+The [bundled sound effects](https://github.com/Draftmode25/SplatReel-Studio/blob/main/effects/README.md) are separate media assets. You may include them in videos and soundtracks made with SplatReel Studio and redistribute them with the editor and their notice.
+
 The application includes Lucide icons, the Inter font and mp4-muxer under their respective licenses. Read the [third-party notices](https://github.com/Draftmode25/SplatReel-Studio/blob/main/THIRD-PARTY-NOTICES.txt). Names and marks belong to their respective owners. Mention of a product does not imply endorsement.
 
 ## Your materials and exports

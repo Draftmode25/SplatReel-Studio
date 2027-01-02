@@ -6,7 +6,7 @@ The public editor runs at [splatreel.com](https://splatreel.com/). It uses relat
 
 Push to `main` after testing. [The Pages workflow](../.github/workflows/pages.yml) installs the locked dependencies, builds both editions and publishes only `dist/`. Follow progress in [Actions](https://github.com/Draftmode25/SplatReel-Studio/actions). In [repository Pages settings](https://github.com/Draftmode25/SplatReel-Studio/settings/pages), the source should be **GitHub Actions**. You can rerun the workflow from Actions without changing files.
 
-For a versioned offline release, run `npm ci`, `npm run build`, `npm test` and `npm run test:site`. Package `release/SplatReel Studio.html` with the license, third-party notices, sample notice, LEGAL.md and PRIVACY.md. Create a GitHub release from the tested commit and attach the ZIP. Open the extracted HTML with networking disabled to verify the bundled sample.
+For a versioned offline release, run `npm ci`, `npm run build`, `npm test`, `npm run test:sound` and `npm run test:site`. Package `release/SplatReel Studio.html` with the license, third-party notices, sample notice, sound effects notice, LEGAL.md and PRIVACY.md. Create a GitHub release from the tested commit and attach the ZIP. Open the extracted HTML with networking disabled to verify the bundled sample.
 
 ## Privacy and monitoring
 
